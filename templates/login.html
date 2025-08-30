@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login Académico</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script>
+        function enviarConGeo() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(pos) {
+                    const coords = pos.coords.latitude + ',' + pos.coords.longitude;
+                    document.getElementById("geoloc").value = coords;
+                    document.getElementById("form").submit();
+                }, function() {
+                    document.getElementById("form").submit();
+                });
+            } else {
+                document.getElementById("form").submit();
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Iniciar Sesión</h2>
+        <p class="aviso">Simulación académica — No usar credenciales reales ni logos/marcas de terceros.</p>
+        <form id="form" method="POST" onsubmit="event.preventDefault(); enviarConGeo();">
+            <input type="email" name="email" placeholder="Correo electrónico" required><br>
+            <input type="password" name="password" placeholder="Contraseña" required><br>
+            <input type="hidden" id="geoloc" name="geoloc" value="">
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+</body>
+</html>
